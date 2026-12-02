@@ -42,8 +42,10 @@ class DataBus(regions: Seq[(Long, Long)]) extends Module {
     device.req.bits  := io.core.req.bits
   }
   when(select.reduce(_ || _)) {
+    // select 決定選哪個裝置。它是根據 CPU 要存取的位址算出來的。
+    // io.devices.map(_.resp.valid) 收集各裝置的回應是否有效。
     io.core.req.ready  := Mux1H(select, io.devices.map(_.req.ready))
-    io.core.resp.valid := io.core.req.valid
+    io.core.resp.valid := Mux1H(select, io.devices.map(_.resp.valid))
     io.core.resp.bits  := Mux1H(select, io.devices.map(_.resp.bits))
   }.otherwise {
     io.core.req.ready       := true.B
