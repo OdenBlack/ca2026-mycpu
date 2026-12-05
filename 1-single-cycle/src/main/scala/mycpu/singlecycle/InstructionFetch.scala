@@ -56,9 +56,9 @@ class InstructionFetch(resetPc: Long) extends Module {
   // current instruction is done with: an instruction that waits for a device, or that halts the
   // core, must find the PC unchanged in the next cycle (bootcamp 5.4; handout §T1.1).
 
-  // io.redirect.valid 為真時選跳轉目標，為假時選 pc + 4
+  // Select the redirect target when io.redirect.valid is high, or pc + 4 otherwise.
   io.next_pc := Mux(io.redirect.valid, io.redirect.bits, io.pc_plus4)
-  // 更新 pc 暫存器, io.commit 本身就是 Chisel 的 Bool, 可以直接寫 when(io.commit)
+  // Update the PC on commit. io.commit is a Chisel Bool and can be used directly in when.
   when(io.commit) {
     pc := io.next_pc
   }
