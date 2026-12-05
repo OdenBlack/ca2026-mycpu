@@ -54,7 +54,7 @@ class MemoryAccess extends Module {
   // The four byte lanes of the data port, lane 0 at bits 7..0: whether a store writes the lane,
   // and the byte it puts there.
   val rs2_bytes   = VecInit.tabulate(4)(i => io.store_data(8 * i + 7, 8 * i))
-  val lane_strobe = Wire(Vec(4, Bool())) // 決定這次 store 要不要寫入第 i 個 byte
+  val lane_strobe = Wire(Vec(4, Bool())) // Bit i enables the store to write byte lane i.
   val lane_data   = Wire(Vec(4, UInt(8.W)))
   io.dmem.req.bits.addr  := io.addr(31, 2) ## 0.U(2.W)
   io.dmem.req.bits.wstrb := lane_strobe.asUInt
@@ -67,13 +67,13 @@ class MemoryAccess extends Module {
   // addresses: `lane_strobe(i)` says whether lane i of that word is written, and `lane_data(i)`
   // is the byte that goes there. A lane that is not written may carry anything. A load writes no
   // lane, which is what makes its request a read (`riscv.MemReq`; bootcamp 2.8; handout §T1.4).
-  val halfMisaligned = (size === 1.U) && offset(0)        // halfword 沒對齊
-  val wordMisaligned = (size === 2.U) && (offset =/= 0.U) // word 沒對齊
+  val halfMisaligned = (size === 1.U) && offset(0)        // A halfword requires an even address.
+  val wordMisaligned = (size === 2.U) && (offset =/= 0.U) // A word requires a four-byte-aligned address.
 
-  io.misaligned := (io.load || io.store) && (halfMisaligned || wordMisaligned) // 在確認有出現存取指令後，確認有無對齊
+  io.misaligned := (io.load || io.store) && (halfMisaligned || wordMisaligned) // Check alignment for loads and stores.
 
-  // 要寫入的範圍是 offset ≤ i < offset + bytes
-  // lane_data 決定寫入第幾個 byte 的資料
+  // Write lanes i in the range offset <= i < offset + bytes.
+  // lane_data selects the source byte for each lane.
   for (i <- 0 until 4) {
     lane_strobe(i) := io.store && (offset <= i.U) && (i.U < (offset +& bytes))
     lane_data(i)   := rs2_bytes((i.U - offset)(1, 0))

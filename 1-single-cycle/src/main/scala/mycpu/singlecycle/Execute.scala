@@ -71,7 +71,7 @@ class Execute(mutant: Option[String] = None) extends Module {
   val target = Mux(d.jalr, io.alu_result & "hfffffffe".U, io.alu_result)
   io.target_misaligned := transfers && (target(1, 0) =/= 0.U)
   io.redirect.bits     := target
-  io.redirect.valid    := transfers && !io.target_misaligned // 這條指令要跳，而且目標位址已對齊
+  io.redirect.valid    := transfers && !io.target_misaligned // Redirect only on a taken transfer with an aligned target.
 }
 
 object Execute {
