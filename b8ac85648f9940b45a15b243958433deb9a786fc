@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "Q36141040",
+ "email": "a900231y@gmail.com",
+ "head": "b8ac85648f9940b45a15b243958433deb9a786fc",
+ "base": "cc1476c11ed0ac4115ee790a29a1bffebbb43e4b",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala"
+ ],
+ "change_sha256": "99079662dc08e5bc00d49507b77a4096257ee6a215964b117a2251fbf265256e",
+ "questions": [
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala",
+   "line": 41,
+   "exercise": "2.2",
+   "quote": "  val aSigned = (io.op === MulOp.Mulh) || (io.op === MulOp.Mulhsu)",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "Instructions that require treating `a` as a signed number include `Mulh` and `Mulhsu`. Suppose we define the condition as `val aSigned = io.op === MulOp.Mulh`, implying that `Mulh` is the only instruction requiring `a` to be treated as signed. In this case, when executing `Mulhsu` with inputs `a = 0xFFFFFFFF` and `b = 1`, the correct result should be -1 * 1 = -1. However, since `aSigned` only accounts for `Mulh`, `a` is treated as an unsigned number—specifically `4,294,967,295`—during the `Mulhsu` calculation. Multiplying this by `b` yields `4,294,967,295`; consequently, when the upper 32 bits are extracted and written back, the result becomes `0x00000000`."
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+   "line": 135,
+   "exercise": "2.4",
+   "quote": "  (quotient === \"h80000000\".U) &&",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "During the setup phase, the original dividend is stored in `quotient`. In the context of signed division, the condition `quotient === \"h80000000\".U` indicates that the value stored in `quotient` represents $-2^{31}$. Consequently, during signed division, if `quotient` holds `\"h80000000\".U` and the divisor is `0xFFFFFFFF` ($-1$), the calculated result becomes $+2^{31}$. This exceeds the upper limit for a 32-bit signed integer, which is $2^{31} - 1$. If the condition `(quotient === \"h80000000\".U)` were modified to check only `quotient(31)` (the sign bit), consider the example $-5 / -1$. Although the most significant bit of $-5$ is $1$, the result of $-5 / -1$ is $5$—a value well within the valid range for a 32-bit signed integer—meaning no overflow should occur. However, because `quotient(31)` evaluates to true and `divide_by_zero` is false, the `overflow` signal is incorrectly set to true. This triggers the `is_special` condition, causing the divider to adopt a \"special\" result. The multiplexer for `special_quotient` then selects the original dividend (`quotient`). As a result, the division operation returns $-5$ (`0xFFFFFFFB`), whereas the correct quotient should be $+5$ (`0x00000005`)."
+  }
+ ],
+ "answered_at": "2026-12-05T10:29:51+0800"
+}
