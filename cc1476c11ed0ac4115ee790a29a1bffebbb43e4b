@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "Q36141040",
+ "email": "a900231y@gmail.com",
+ "head": "cc1476c11ed0ac4115ee790a29a1bffebbb43e4b",
+ "base": "5cbc9bb670bd7060cbae38e12c8956a4a8f13e62",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala"
+ ],
+ "change_sha256": "42068dab02324d49eb2029f1fc29355bb42f2da89fe747b492841650045a8829",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 71,
+   "exercise": "1.5",
+   "quote": "  val wordMisaligned = (size === 2.U) && (offset =/= 0.U) // A word requires a four-byte-aligned address.",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "First, a \"word\" requires 4-byte alignment; its memory address must begin at a multiple of 4. This constraint applies to the starting address of the specific word access. Suppose we modify the condition for `wordMisaligned` to `(size === 2.U) && (offset(0))`. If the offset is 2, checking only `offset(0)` would result in `wordMisaligned` being `false`, causing the misaligned access to go undetected. However, if the offset is 1, checking only `offset(0)` would result in `wordMisaligned` being `true`, allowing the misalignment to be detected."
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+   "line": 74,
+   "exercise": "1.4",
+   "quote": "  io.redirect.valid    := transfers && !io.target_misaligned // Redirect only on a taken transfer with an aligned target.",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "First, in the IF stage, `io.redirect.bits` serves as a set of signal lines carrying the target address, while `io.redirect.valid` determines whether the Fetch unit should adopt this address. Specifically, `io.redirect.valid` is asserted only when the instruction is a jump, or a branch that is taken, provided that the target address is 4-byte aligned. This signal is generated in the EXE stage based on the current cycle's `transfers` status and the 4-byte alignment of the target address—expressed as `io.redirect.valid := transfers && !io.target_misaligned`. Furthermore, during the cycle in which the jump or branch instruction is executed, the next Program Counter (PC) is selected via `io.next_pc := Mux(io.redirect.valid, io.redirect.bits, io.pc_plus4)`."
+  }
+ ],
+ "answered_at": "2026-12-05T08:51:51+0800"
+}
