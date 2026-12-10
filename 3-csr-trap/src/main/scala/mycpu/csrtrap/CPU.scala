@@ -152,7 +152,9 @@ class CPU(
   // started for it in the execute stage, and a division in progress for it is abandoned. The
   // divider's handshake and its `kill` are defined in `Divider` (T2), whose paragraph on
   // combinational paths says what `kill` may depend on (handout §T3.3).
-  ?
+  take_interrupt   := active && csr.io.irq.valid && !wfi_waiting
+  execute.io.valid := fetched && !take_interrupt
+  execute.io.kill  := take_interrupt
 
   // ---- CSR instructions: presented in the cycle in which they execute (they never wait)
   val cmd = csr.io.csr.cmd
@@ -192,7 +194,15 @@ class CPU(
   // of this class: whether the WFI at the pc has already waited, and the `mip` its record shows.
   // `csr.io.irq.wake` says that an enabled interrupt is pending (`InterruptRequest`; Privileged
   // spec §3.3.3, "Wait for Interrupt"; handout §T3.3).
-  ?
+  val wfiDone = !sys.wfi || csr.io.irq.wake
+  completes := fetched && memory.io.done && execute.io.done && wfiDone
+
+  val waitNow = fetched && sys.wfi && !take_interrupt && !csr.io.irq.wake
+
+  when(waitNow && !wfi_waiting) {
+    wfi_mip := csr.io.mip
+  }
+  wfi_waiting := waitNow
 
   // [CA26: Exercise 3.7] Traps and commit: what an instruction that traps leaves undone
   // Contract: `trap` and `commit` as their comments above say, and `memory.io.enable`, the data
@@ -201,7 +211,9 @@ class CPU(
   // lists the effects that must not happen. Every effect below is gated by `commit` or `trap`
   // alone, and `MemoryAccess` explains why a request on the data port is an effect in itself
   // (`CsrFile` for the contract of its ports; handout §T3.2).
-  ?
+  trap := take_interrupt || (completes && exception.valid)
+  commit := completes && !trap
+  memory.io.enable := fetched && !take_interrupt
 
   csr.io.trap.interrupt := take_interrupt
   csr.io.trap.exception := trap && !take_interrupt
@@ -304,7 +316,39 @@ object CPU {
     // exception priority"); T3-02 fixes the order of the two memory causes. `c` has what the
     // stages found, with the target of a jump or branch and the address of an access
     // (`ExceptionCauses`; handout §T3.2).
-    ?
+    exception.valid      := false.B
+    exception.bits.cause := 0.U
+    exception.bits.tval  := 0.U
+
+    when(c.fetch_fault) {
+      exception.valid      := true.B
+      exception.bits.cause := Trap.InstAccessFault.U
+      exception.bits.tval  := c.pc
+    }.elsewhen(c.illegal) {
+      exception.valid      := true.B
+      exception.bits.cause := Trap.Illegal.U
+      exception.bits.tval  := c.inst
+    }.elsewhen(c.ebreak) {
+      exception.valid      := true.B
+      exception.bits.cause := Trap.Breakpoint.U
+      exception.bits.tval  := c.pc
+    }.elsewhen(c.ecall) {
+      exception.valid      := true.B
+      exception.bits.cause := Trap.EcallM.U
+      exception.bits.tval  := 0.U
+    }.elsewhen(c.target_misaligned) {
+      exception.valid      := true.B
+      exception.bits.cause := Trap.InstMisaligned.U
+      exception.bits.tval  := c.target
+    }.elsewhen(c.misaligned) {
+      exception.valid      := true.B
+      exception.bits.cause := Mux(c.store, Trap.StoreMisaligned.U, Trap.LoadMisaligned.U)
+      exception.bits.tval  := c.addr
+    }.elsewhen(c.fault) {
+      exception.valid      := true.B
+      exception.bits.cause := Mux(c.store, Trap.StoreAccess.U, Trap.LoadAccessFault.U)
+      exception.bits.tval  := c.addr
+    }
     exception
   }
 }
