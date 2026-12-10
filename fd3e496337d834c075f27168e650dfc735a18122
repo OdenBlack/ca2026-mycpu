@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "Q36141040",
+ "email": "a900231y@gmail.com",
+ "head": "fd3e496337d834c075f27168e650dfc735a18122",
+ "base": "b8ac85648f9940b45a15b243958433deb9a786fc",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala"
+ ],
+ "change_sha256": "fb2242b95780e525047dea7b17415f997eadd7c87b86acf174b22e55d1da2e66",
+ "questions": [
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+   "line": 328,
+   "exercise": "3.8",
+   "quote": "      exception.valid      := true.B",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "`exception.valid := true.B` indicates that the current instruction has a synchronous exception. In the cycle when `completes` is true, `trap` reads `exception.valid` to decide whether to take the exception."
+  },
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+   "line": 378,
+   "exercise": "3.2",
+   "quote": "    mstatus_mpie := true.B",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "When mret_taken is true, mstatus_mpie := true.B sets MPIE to 1 at the rising clock edge. After that edge, bit 7 of mstatus reflects the updated value."
+  }
+ ],
+ "answered_at": "2026-12-11T00:42:54+0800"
+}
