@@ -33,6 +33,7 @@ duremark   user     T1
 ecall      privileged T3
 irqtrap    privileged T3
 hazards    user     T4
+mulstore   user     T4
 perf       privileged T3
 irqdiv      privileged T3
 perfwork    privileged T3
