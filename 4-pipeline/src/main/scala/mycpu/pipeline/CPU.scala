@@ -363,7 +363,11 @@ class CPU(
   causes.target_misaligned := mm.misaligned
   causes.target            := mm.target
   causes.misaligned        := memory.io.misaligned
-  causes.fault             := memory.io.fault
+  causes.fault              := Mux(
+                              req_sent,
+                              io.dmem.resp.valid && io.dmem.resp.bits.error,
+                              memory.io.fault
+                            )
   causes.store             := mm.d.store
   causes.addr              := mm.addr
   val exception = mycpu.csrtrap.CPU.exception(causes)
