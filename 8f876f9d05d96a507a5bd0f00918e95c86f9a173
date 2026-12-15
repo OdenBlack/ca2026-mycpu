@@ -1,0 +1,36 @@
+{
+ "schema": 2,
+ "student": "Q36141040",
+ "email": "a900231y@gmail.com",
+ "head": "8f876f9d05d96a507a5bd0f00918e95c86f9a173",
+ "base": "66fc5380465be5969b90d6763571389b3bd7095b",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "b8f4ff1097af6f6d87f6590fed01c5953c52491b751c587b5aec061a85fb1618",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+   "line": 271,
+   "exercise": "5.8",
+   "quote": "  when(swap_pending && vblank_start){",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "Suppose the inputs are `swap_pending = 1` and `vblank_start = 0`. This indicates that there is a pending swap request, but the system has not yet reached the start of the vertical blanking interval; therefore, the condition `(swap_pending && vblank_start)` evaluates to false. If the current scan position is in the center of the screen—specifically `h = 320`, `v = 240`, `h_active = 1`, and `v_active = 1`—then, given the definition:\n```\nvblank_start := tick &&\n(h === (HTotal - 1).U) &&\n(v === (VVisible - 1).U)\n```\n`vblank_start` is 0. The system is still scanning the middle of the screen and has not yet entered the vertical blanking period.\n\nHowever, if we change the condition from `(swap_pending && vblank_start)` to `(swap_pending || vblank_start)` while keeping the same inputs, the condition becomes true. In the context of framebuffer swapping, this causes the framebuffer to switch while the VGA controller is still scanning the current frame.\n\nIn `vga-tests.sh`, the test command `run dump-all 0 \"$SIM\"` results in an error. This is because the output shows Frame A in the upper half and Frame B in the lower half—differing from the expected complete Frame A—which causes the comparison check (`cmp -s`) to fail."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+   "line": 113,
+   "exercise": "5.1",
+   "quote": "  io.axi.ar.valid := live && (start_read  || ar_wait)",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "In the AXI4-Lite handshake mechanism, if we assume `live = 1`, `start_read = 0`, and `ar_wait = 1`, `ARVALID` will remain 1. However, if we change the assignment to `io.axi.ar.valid := live && start_read`, `ARVALID` would be pulled low before the handshake is completed.\n\nNext, let's examine how the test simulates a scenario where the Slave is temporarily unable to accept a read address. In the test case \"wait for a delayed ARREADY, R and B, and answer the core in the cycle the response comes,\" the Master's `ARVALID` signal should remain 1 throughout the four clock cycles spent waiting for `ARREADY`. Since `ARREADY` is 0 during these four cycles, the Master must keep `ARVALID` at 1 until the Slave accepts the address and the handshake is finalized.\n\nIf `io.axi.ar.valid` were changed to `live && start_read`, `ARVALID` would be pulled low during the second clock cycle. While `watch()` would record this as a violation, the handshake on the AR channel would never complete; consequently, `rig.run()` might time out before execution ever reaches `rig.clean()`."
+  }
+ ],
+ "answered_at": "2026-12-15T14:49:10+0800"
+}
