@@ -1,0 +1,53 @@
+{
+ "schema": 2,
+ "student": "Q36141040",
+ "email": "a900231y@gmail.com",
+ "head": "92969996c9dfad6ef29fd68d7ab65ddc0be13d32",
+ "base": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "06e38e319aebdb3aa8e11d2323587ac2f17c53bfeb1fae9c079558e80a47ef3c",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+   "line": 117,
+   "exercise": "5.1",
+   "quote": "  ar_wait := io.axi.ar.valid && !io.axi.ar.ready",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "`ar_wait` is used to track whether the handshake for the current read address request is still incomplete. On the next clock cycle following a rising edge, the value of `io.axi.ar.valid` is determined by `ar_wait`, which dictates whether `ARVALID` must remain asserted (i.e., held at 1). When `live = 1`, `ARVALID` will remain at 1 on the next cycle as long as `ar_wait = 1`, even if `start_read = 0`."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+   "line": 127,
+   "exercise": "5.3",
+   "quote": "    Mux(w_none, unmapped_resp,",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "Suppose `w_sel = 000`, indicating that the write address does not correspond to any slave. In this case, `w_none` becomes `true`, causing the Mux to select `unmapped_resp`; under normal circumstances, this would return a `DECERR`.\n\nIf `unmapped_resp` within `Mux(w_none, unmapped_resp, ...)` were changed to `OKAY`, then in the test case \"answer an address in no region with DECERR, without touching a slave\" found in `InterconnectSpec.scala`, a write to an unmapped address would be treated as successful (with `error` set to `false`). Consequently, the condition `errors.forall(identity)` would evaluate to `false`, causing the final assertion to fail."
+  }
+ ],
+ "answered_at": "2026-12-18T00:26:46+0800"
+}
