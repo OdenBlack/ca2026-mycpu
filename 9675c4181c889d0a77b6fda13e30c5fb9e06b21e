@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "Q36141040",
+ "email": "a900231y@gmail.com",
+ "head": "9675c4181c889d0a77b6fda13e30c5fb9e06b21e",
+ "base": "92969996c9dfad6ef29fd68d7ab65ddc0be13d32",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "1278f553c27ba46bebcd07ef1c7710b9b41746e8828ef6521ff87aacd9c113cb",
+ "questions": [
+  {
+   "file": "software/programs/quiz-arith/routines.S",
+   "line": 36,
+   "exercise": null,
+   "quote": "    srai    t0, a0, 31",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "This instruction retrieves the sign information of the product. It adds 16384 to positive values ​​and 16383 to negative values ​​to comply with the \"ties away from zero\" rounding rule. Removing the `srai t0, a0, 31` instruction would reduce the execution time by one clock cycle in the T1 Single-Cycle CPU; however, `t0` would retain the value it held at the end of the `quiz_mulu` execution, potentially leading to incorrect rounding results."
+  },
+  {
+   "file": "software/programs/quiz-sine/routines.S",
+   "line": 52,
+   "exercise": null,
+   "quote": "    bne     a1, x0, q15_loop",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "This instruction is used to check whether the multiplier has reached 0, thereby determining whether to continue the \"Shift-and-Add\" multiplication process. Assume the multiplier stored in `a1` is 13, which is represented as `1101` in binary. If the `bne` instruction is removed while the initial value of `a1` remains 13, then after the first right shift, there will be no instruction to cause the CPU to jump back to `q15_loop`. Although removing the `bne` instruction allows the process to terminate early—without waiting for the multiplier to be shifted down to 0—and reduces the total number of execution cycles, any unprocessed bits remaining in the multiplier could lead to calculation errors."
+  }
+ ],
+ "answered_at": "2026-12-26T16:28:16+0800"
+}
