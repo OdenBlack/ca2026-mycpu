@@ -1,0 +1,29 @@
+make: Entering directory '/home/odenblack/computer-architecture/ca2026-strbench/software'
+make PLATFORM=rv32emu ARCH=rv32im_zicsr all
+make[1]: Entering directory '/home/odenblack/computer-architecture/ca2026-strbench/software'
+/home/odenblack/riscv-none-elf-gcc/bin/riscv-none-elf-gcc -march=rv32im_zicsr -mabi=ilp32 -O2 -ffreestanding -nostdlib -nostdinc -isystem runtime/include -static -std=gnu11 -Wall -MD -MP -DMYCPU    -Iprograms/quiz-enc -c programs/quiz-enc/routines.S -o ../build/sw/rv32emu/rv32im_zicsr/obj/quiz-enc/routines.o
+/home/odenblack/riscv-none-elf-gcc/bin/riscv-none-elf-gcc -march=rv32im_zicsr -mabi=ilp32 -nostdlib -static -T runtime/link.ld -Wl,--no-warn-rwx-segments -Wl,-Map=../build/sw/rv32emu/rv32im_zicsr/quiz-enc.map -o ../build/sw/rv32emu/rv32im_zicsr/quiz-enc.elf ../build/sw/rv32emu/rv32im_zicsr/obj/runtime/crt0.o ../build/sw/rv32emu/rv32im_zicsr/obj/quiz-enc/main.o ../build/sw/rv32emu/rv32im_zicsr/obj/quiz-enc/routines.o ../build/sw/rv32emu/rv32im_zicsr/obj/quiz-enc/quiz-abi.o  ../build/sw/rv32emu/rv32im_zicsr/obj/runtime/libc.o ../build/sw/rv32emu/rv32im_zicsr/obj/runtime/printf.o ../build/sw/rv32emu/rv32im_zicsr/obj/runtime/uart.o ../build/sw/rv32emu/rv32im_zicsr/obj/runtime/platform_rv32emu.o -lgcc
+/home/odenblack/riscv-none-elf-gcc/bin/riscv-none-elf-objdump -d ../build/sw/rv32emu/rv32im_zicsr/quiz-enc.elf > ../build/sw/rv32emu/rv32im_zicsr/quiz-enc.dis
+make[1]: Leaving directory '/home/odenblack/computer-architecture/ca2026-strbench/software'
+scripts/check-rv32emu.sh ../externals/rv32emu/build/rv32emu ../build/sw/rv32emu/rv32im_zicsr T4
+PASS add
+PASS lw
+PASS beq
+PASS fibonacci
+PASS quicksort
+PASS sb
+PASS strings
+PASS muldiv
+PASS jit
+PASS qrcode
+PASS dhrystone
+PASS duremark
+PASS hazards
+PASS mulstore
+PASS quiz-arith
+PASS quiz-sine
+PASS quiz-nn
+PASS quiz-enc
+PASS strbench
+check-rv32emu: PASS (19 programs, rv32im_zicsr)
+make: Leaving directory '/home/odenblack/computer-architecture/ca2026-strbench/software'

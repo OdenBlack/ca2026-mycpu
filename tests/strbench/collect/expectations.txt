@@ -1,0 +1,15 @@
+valid:
+duplicate:duplicate or unknown
+wrongKey:duplicate or unknown
+missing:missing key
+order:invalid hpm
+repeated:expected result
+partial:incomplete region
+count:call count
+sign:wrong sign
+trap:trap
+wait:unexpected wait
+partition:partition
+fields:invalid hpm
+negative:invalid hpm
+header:expected case

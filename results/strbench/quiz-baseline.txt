@@ -1,0 +1,39 @@
+HW3 9296999 (clean archive)
+PASS add
+PASS lw
+PASS beq
+PASS fibonacci
+PASS quicksort
+PASS sb
+PASS strings
+PASS muldiv
+PASS jit
+PASS qrcode
+PASS dhrystone
+PASS duremark
+PASS hazards
+PASS mulstore
+FAIL quiz-arith: output differs
+FAIL quiz-sine: output differs
+FAIL quiz-nn: output differs
+FAIL quiz-enc: output differs
+HW3 plus strbench
+PASS add
+PASS lw
+PASS beq
+PASS fibonacci
+PASS quicksort
+PASS sb
+PASS strings
+PASS muldiv
+PASS jit
+PASS qrcode
+PASS dhrystone
+PASS duremark
+PASS hazards
+PASS mulstore
+FAIL quiz-arith: output differs
+FAIL quiz-sine: output differs
+FAIL quiz-nn: output differs
+FAIL quiz-enc: output differs
+PASS strbench

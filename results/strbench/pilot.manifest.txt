@@ -1,0 +1,14 @@
+92969996c9dfad6ef29fd68d7ab65ddc0be13d32
+Original base with working-tree changes. Files hashed from retained run copies.
+impls=rt pico2 word four calls=128 variants=Stall Forward EarlyBranch I_WAIT=0 D_WAIT=0
+a71f41d59cb3814e0177acf1fa7906f1df00d4509729a80192c124f25f7593dd  build/strbench/pilot.D0fvus1x/strbench.elf
+ce53cac234c4e7b651da86691f38c5dc48a34f0a61cbd290b25cfeef833c8835  build/strbench/pilot.D0fvus1x/cases-pilot.csv
+80000048 00000008 t empty
+80000050 00000034 t rt
+80000084 00000230 T main
+800002b4 00000068 T words
+8000031c 000000b8 T four
+800003d4 0000006c T pico2_memcmp
+80001c40 00000010 T bench_mark_start
+80001c80 00000018 T bench_mark_stop
+80001d2c 00000080 t hpm_start

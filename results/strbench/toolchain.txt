@@ -1,0 +1,16 @@
+MyCPU 2fa9cfd9968dbf0dc6e327660d382062180373a6
+Homework 3 92969996c9dfad6ef29fd68d7ab65ddc0be13d32
+PicoLibc 2ae376c6cdf4fef90ca2388ecf7a07457fa63cff
+Arm Optimized Routines 4be260a5117480382690c6d8c300bc784e927d76
+/home/odenblack/riscv-none-elf-gcc/bin/riscv-none-elf-gcc
+riscv-none-elf-gcc (xPack GNU RISC-V Embedded GCC x86_64) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Verilator 5.054 2026-11-01 rev v5.054
+Meson 1.13.1
+Ninja 1.13.2.git.kitware.jobserver-pipe-1
+Python 3.12.3
+1de39b0faa8f0b88351b742f3bbe60227a9c709ad86f8dafdc5b237d766a9979  /home/odenblack/computer-architecture/ca2026-strbench/build/picolibc/rv32im_zicsr/O2/libc.a
+a32b20bfccb6f9bf8fd12e1e7289d0ea99ca89bed2c4d34841e6967645bda7d7  /home/odenblack/computer-architecture/ca2026-strbench/build/picolibc/rv32im_zicsr/Os/libc.a

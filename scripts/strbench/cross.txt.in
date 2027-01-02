@@ -1,0 +1,13 @@
+[binaries]
+c = ['@CROSS@gcc', '-nostdlib', '-march=@ARCH@', '-mabi=ilp32', '-mstrict-align']
+ar = '@CROSS@ar'
+as = '@CROSS@as'
+nm = '@CROSS@nm'
+strip = '@CROSS@strip'
+[host_machine]
+system = 'unknown'
+cpu_family = 'riscv32'
+cpu = 'rv32'
+endian = 'little'
+[properties]
+skip_sanity_check = true

@@ -211,8 +211,10 @@ $(QR_TEXT_H): FORCE
 	    printf '%s' $(call sq,$(QR_TEXT)) | od -An -v -to1 | tr -d '\n' | sed 's/ /\\/g'; \
 	    printf '"\n'; } > $(NEW); $(replace_if_changed)
 
+include strbench.mk
+
 define PROGRAM_RULES
-FLAGS_$(1) := $$(CC) $$(CFLAGS) $$(CFLAGS_$(1)) $$(foreach d,$$(sort $$(foreach s,$$(SHARED_SRCS_$(1)),\
+FLAGS_$(1) := $$(EXTRA_FLAGS_$(1)) $$(CC) $$(CFLAGS) $$(CFLAGS_$(1)) $$(foreach d,$$(sort $$(foreach s,$$(SHARED_SRCS_$(1)),\
                   $$(call shared_dir,$$(s)))),| $$(d): $$(SHARED_CFLAGS_$(1)_$$(d)))
 
 $(1): $(OUT)/$(1).elf $(OUT)/$(1).dis
@@ -223,9 +225,9 @@ $(OBJ)/$(1)/%.o: $(call dir_of,$(1))/%.c $(OBJ)/$(1)/flags
 $(OBJ)/$(1)/%.o: $(call dir_of,$(1))/%.S $(OBJ)/$(1)/flags
 	$(CC) $(CFLAGS) $$(CFLAGS_$(1)) -I$(call dir_of,$(1)) -c $$< -o $$@
 
-$(OUT)/$(1).elf: $(CRT0_OBJ) $(call objs_of,$(1)) $(RUNTIME_OBJS) $(PLATFORM_OBJ) runtime/link.ld
+$(OUT)/$(1).elf: $(CRT0_OBJ) $(call objs_of,$(1)) $$(EXTRA_OBJS_$(1)) $(RUNTIME_OBJS) $(PLATFORM_OBJ) runtime/link.ld
 	$(CC) $(LDFLAGS) -Wl,-Map=$(OUT)/$(1).map -o $$@ \
-	    $(CRT0_OBJ) $(call objs_of,$(1)) $(RUNTIME_OBJS) $(PLATFORM_OBJ) -lgcc
+	    $(CRT0_OBJ) $(call objs_of,$(1)) $$(EXTRA_OBJS_$(1)) $(RUNTIME_OBJS) $(PLATFORM_OBJ) -lgcc
 endef
 $(foreach p,$(PROGRAMS),$(eval $(call PROGRAM_RULES,$(p))))
 

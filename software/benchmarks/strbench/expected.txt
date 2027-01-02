@@ -1,0 +1,48 @@
+case pilot equal8 null
+result 0 128
+case pilot equal8 rt
+result 0 128
+case pilot equal8 word
+result 0 128
+case pilot equal8 four
+result 0 128
+case pilot equal32 null
+result 0 128
+case pilot equal32 rt
+result 0 128
+case pilot equal32 word
+result 0 128
+case pilot equal32 four
+result 0 128
+case pilot equal256 null
+result 0 128
+case pilot equal256 rt
+result 0 128
+case pilot equal256 word
+result 0 128
+case pilot equal256 four
+result 0 128
+case pilot equal256_offset1 null
+result 0 128
+case pilot equal256_offset1 rt
+result 0 128
+case pilot equal256_offset1 word
+result 0 128
+case pilot equal256_offset1 four
+result 0 128
+case pilot first_diff256 null
+result 0 128
+case pilot first_diff256 rt
+result -128 128
+case pilot first_diff256 word
+result -128 128
+case pilot first_diff256 four
+result -128 128
+case pilot last_diff256 null
+result 0 128
+case pilot last_diff256 rt
+result 128 128
+case pilot last_diff256 word
+result 128 128
+case pilot last_diff256 four
+result 128 128

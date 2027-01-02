@@ -1,0 +1,2 @@
+case pilot first_diff256 rt
+perf: hpm cycles=14 instret=10 events=0,1,0,0,0,0,0,4

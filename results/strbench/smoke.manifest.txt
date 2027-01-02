@@ -1,0 +1,12 @@
+92969996c9dfad6ef29fd68d7ab65ddc0be13d32
+Original base with working-tree changes. Files hashed from retained run copies.
+impls=pico2 calls=16 variants=Forward I_WAIT=0 D_WAIT=0
+a750d9c43bea34e9e3e70e60c01fb597e212508001b4ab7383290218768488f6  build/strbench/smoke.TbJsNcTn/strbench.elf
+e36c94615faeec23a0cae2ccb281ee5e8b97646ed7119d4607a70a4388fa81fc  build/strbench/smoke.TbJsNcTn/cases-smoke.csv
+80000048 00000138 T main
+80000180 00000068 T words
+800001e8 000000b8 T four
+800002a0 0000006c T pico2_memcmp
+80001b0c 00000010 T bench_mark_start
+80001b4c 00000018 T bench_mark_stop
+80001bf8 00000080 t hpm_start

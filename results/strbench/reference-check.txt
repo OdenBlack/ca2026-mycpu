@@ -1,0 +1,10 @@
+/home/odenblack/computer-architecture/ca2026-strbench/build/picolibc/rv32im_zicsr/O2/libc.a: OK
+/home/odenblack/computer-architecture/ca2026-strbench/build/picolibc/rv32im_zicsr/Os/libc.a: OK
+O2 memcmp 108 bytes
+O2 strcmp 284 bytes
+O2 strlen 140 bytes
+O2 memcmp matches libc.a
+Os memcmp 48 bytes
+Os strcmp 32 bytes
+Os strlen 28 bytes
+Os memcmp matches libc_nano.a
