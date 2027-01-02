@@ -1,0 +1,17 @@
+Source base at measurement: 92969996c9dfad6ef29fd68d7ab65ddc0be13d32 with working-tree changes
+Reconstructed from retained reference artifacts during submission preparation.
+CALLS=16 ARCH=rv32im_zicsr I_WAIT=0 D_WAIT=0 STR_CASES=tuning STR_SEED=0
+variants=Forward EarlyBranch Stall
+ordered implementations=null rt picos pico2 word four
+4cdaa1f902f22ca2e40d299e02872e88e82998a906e6519a23f775c9713bab95  build/strbench/model-dev/t16.elf
+905838388adaa705ebced3bbe561efadb425cd3c17c8e31c860930a0e9f8783d  build/strbench/cases-tuning.csv
+80000048 00000008 t empty
+80000050 00000034 t rt
+80000084 00000248 T main
+800002cc 00000068 T words
+80000334 000000b8 T four
+800003ec 00000030 T picos_memcmp
+80000458 0000006c T pico2_memcmp
+80001cc4 00000010 T bench_mark_start
+80001d04 00000018 T bench_mark_stop
+80001db0 00000080 t hpm_start
